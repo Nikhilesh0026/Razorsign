@@ -1,5 +1,5 @@
 const base = require('@playwright/test');
-const Dashboard = require('../pages/Dashboard');
+const Dashboard = require('../pages/dashboard');
 const { RequestPage } = require('../pages/request');
 
 exports.test = base.test.extend({

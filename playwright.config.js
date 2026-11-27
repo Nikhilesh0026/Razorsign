@@ -13,15 +13,16 @@ module.exports = defineConfig({
   workers: Math.max(1, parseInt(process.env.WORKERS ?? '', 10) || 4),
 
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 0 : 0,
+  retries: process.env.CI ? 1 : 0,
 
   reporter: [['html', { open: 'never' }]],
 
   use: {
     headless: process.env.HEADLESS !== 'false',
    // baseURL: 'https://demorazorsignapi.practiceleague.com',
-   baseURL: 'https://demorazorsign.practiceleague.com/',
-    trace: 'on-first-retry',
+   //baseURL: 'https://demorazorsign.practiceleague.com/',
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
     
   },
 
@@ -35,7 +36,7 @@ module.exports = defineConfig({
     { name: 'chromium',
        use: { ...devices['Desktop Chrome'] } ,
      
-     dependencies: ['setup'],
+   // dependencies: ['setup'],
   },
 
   ],

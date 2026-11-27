@@ -11,6 +11,7 @@ export async function encrypt(request) {
 
       data: {
         enc: "{'City':'Nagpur','CountryId':0,'StateId':0,'UserId':'33891','Pagesize':'200','Currentpage':'1'}",
+        
         encKey: 'string'
       }
     }

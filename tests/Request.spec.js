@@ -25,7 +25,7 @@ test.describe(`Create request as ${role}`, () => {
   //   await testInfo.attach('trace', { path: tracePath });
   // });
 
-  test('TC01 - Verify create request with mandatory field @reg', async ({ requestPage }) => {
+  test('TC01 - Verify create request with mandatory field @Nikhilesh', async ({ requestPage }) => {
     await requestPage.createRequestMandatory(data);
   });
 
