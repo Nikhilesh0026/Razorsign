@@ -1,0 +1,9 @@
+services:
+  tests:
+    build: .
+    shm_size: 2gb
+    environment:
+      - BASE_URL=https://demorazorsign.practiceleague.com
+      - CI=true
+    volumes:
+      - ./playwright-report:/app/playwright-report
