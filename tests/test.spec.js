@@ -4,14 +4,13 @@ test('alert popup', async ({ page }) => {
   await page.goto('https://demo.automationtesting.in/Alerts.html');
 
   // Handler is ready before the click opens the alert
-  page.once('dialog', async dialog => {
+  page.on('dialog', async dialog => {
     expect(dialog.message()).toBe('I am an alert box!');
     await dialog.accept();
   });
 
   await page.locator("//button[@class='btn btn-danger']").click();
 });
-
 
 
 

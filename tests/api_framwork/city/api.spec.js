@@ -9,6 +9,8 @@ import { insertCity } from '../api/insert-city.api.js';
 import { updateCity } from '../api/update-city.js';
 import { deleteCity } from '../api/delete-city.js';
 
+
+ const expiredtkn = 'eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJua2hldG1hbGlzQHBvc3RtYW4uY29tIiwiZW1haWwiOiJua2hldG1hbGlzQHBvc3RtYW4uY29tIiwiU3RvcmFnZU5hbWUiOiIiLCJPZmZpY2VOYW1lIjoiIiwiUGFyZW50SUQiOiIwIiwiVXNlUmVzcG9uc2VDaGFjaGUiOiJubyIsIm5iZiI6MTc5NjI5MDg4NywiZXhwIjoxNzk2MjkyNjg3LCJpYXQiOjE3OTYyOTA4ODcsImlzcyI6Imh0dHBzOi8vZGVtb3Jhem9yc2lnbmFwaS5wcmFjdGljZWxlYWd1ZS5jb20vIiwiYXVkIjoiaHR0cHM6Ly9kZW1vcmF6b3JzaWduYXBpLnByYWN0aWNlbGVhZ3VlLmNvbS8ifQ.bUpAhMK68EysS6kah0muyI7awlnqIedLEK1vHIeP8BFRGXPgDOGv4gDib498xJpKlkab0EGxpGCiWBNOks49jQ give me json responce';
 test.describe('CLD City API Chaining @smokeapi', () => {
 
   test('Get Token → Encrypt → Get City', async ({ request }) => {
@@ -30,6 +32,8 @@ test.describe('CLD City API Chaining @smokeapi', () => {
       encryption
     );
 
+    const responacebody = await response.json();
+    console.log(responacebody);
     expect(response.status()).toBe(200);
   });
 
